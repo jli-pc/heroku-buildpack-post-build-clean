@@ -14,8 +14,6 @@ fi
 
 cd ${BUILD_DIR}
 
-echo "Inside build dir"
-
 if [[ ! -f "${CLEAN_FILES}" ]]; then
   echo "Could not find .slug-post-clean file - exiting"
   exit 1
@@ -38,7 +36,6 @@ function remove_file_or_dir {
 export -f remove_file_or_dir
 
 while read file; do
-  echo "INSIDE LOOP $file"
   [[ ! -n "${file}" ]] && continue
 
   if [[ -f "${file}" || -d "${file}" ]]; then
